@@ -1,4 +1,4 @@
-<div class="oh oh--{{ size }}{% if grey %} oh--grey{% endif %}" style="text-align: {{ align }}">
+<div class="oh oh--{{ size }}{% if grey %} oh--grey{% endif %}">
     {% if show_header %}
     <h2 class="module-header">{{ heading or translations.get("title", "Opening hours") }}</h2>
     {% endif %}
@@ -6,66 +6,81 @@
     {% if rows is none %}
     <div class="oh-message">{{ message }}</div>
     {% else %}
-    <table class="oh-table">
+    <ul class="oh-list">
         {% for row in rows %}
-        <tr class="oh-place oh-place--{{ row.kind }}{% if row.soon %} oh-place--soon{% endif %}">
-            <td class="oh-name">{{ row.name }}</td>
-            <td class="oh-hours">
-                <table>
-                    <tr><td class="oh-status">{{ row.status }}</td></tr>
-                    {% for line in row.lines %}<tr><td class="oh-line">{{ line }}</td></tr>{% endfor %}
-                    {% if row.today %}<tr><td class="oh-today">{{ row.today }}</td></tr>{% endif %}
-                    {% for day in row.week or [] %}
-                    <tr class="oh-week{% if loop.first %} oh-week--today{% endif %}"><td>{{ day.day }}</td><td>{{ day.hours }}</td></tr>
-                    {% endfor %}
-                </table>
-            </td>
-        </tr>
+        <li class="oh-place oh-place--{{ row.kind }}{% if row.soon %} oh-place--soon{% endif %}">
+            <div class="oh-main">
+                <span class="oh-dot" aria-hidden="true"></span>
+                <span class="oh-name">{{ row.name }}</span>
+                <span class="oh-when">{{ row.lines[0] if row.lines else row.status }}</span>
+            </div>
+            {% if row.today %}<div class="oh-sub">{{ row.today }}</div>{% endif %}
+            {% if row.week %}
+            <div class="oh-week">
+                {% for day in row.week %}
+                <div class="oh-day{% if loop.first %} oh-day--today{% endif %}"><span>{{ day.day }}</span><span>{{ day.hours }}</span></div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </li>
         {% endfor %}
-    </table>
+    </ul>
     {% endif %}
 </div>
 
-<!-- Ported from MMM-OpeningHours.css. Mirror grey: open is white, closed dimmed, closing soon in between;
-     Colour: the original's green, red and orange. -->
+<!-- One line per place: a dot, the name, and when that changes, on the right. Open is lit, closed dimmed.
+     Mirror grey: the dot is white when open, grey when closing soon, a ring when closed. Colour: the original's
+     green, orange and red, on the dot. -->
 <style>
 .oh {
     --oh-open: green;
-    --oh-closed: red;
     --oh-soon: orange;
-    width: fit-content;
-    max-width: 100%;
+    --oh-closed: red;
+    width: 100%;
     color: var(--color-standard-gray, #999);
     font-variant-numeric: tabular-nums;
 }
 .oh--grey {
     --oh-open: var(--color-high-contrast, #fff);
-    --oh-closed: var(--color-dimmed-charcoal, #666);
     --oh-soon: var(--color-standard-gray, #999);
+    --oh-closed: var(--color-dimmed-charcoal, #666);
 }
-/* MagicMirror's sizes, as a share of "small" */
 .oh--xsmall { font-size: 0.75em; }
 .oh--small { font-size: 1em; }
-.oh--medium { font-size: 1.5em; }
-.oh--large { font-size: 2.25em; }
-.oh--xlarge { font-size: 3em; }
+.oh--medium { font-size: 1.3em; }
+.oh--large { font-size: 1.7em; }
+.oh--xlarge { font-size: 2.2em; }
 
 .oh-message { color: var(--color-dimmed-charcoal, #666); }
-.oh-table { border-collapse: collapse; margin: 0 auto 0 0; }
-.oh[style*="center"] .oh-table { margin: 0 auto; }
-.oh[style*="right"] .oh-table { margin: 0 0 0 auto; }
-.oh-table > tbody > tr > td, .oh-table > tr > td { vertical-align: top; padding: 0.15em 0; }
-.oh-name { color: var(--color-high-contrast, #fff); line-height: 1.35; }
-.oh-hours { padding-left: 0.5em !important; font-size: 0.75em; line-height: 1.35; }
-.oh-hours table { width: 100%; border-collapse: collapse; }
-.oh-hours td { padding: 0; }
-.oh-place--open .oh-status, .oh-place--always .oh-status { color: var(--oh-open); }
-.oh-place--closed .oh-status { color: var(--oh-closed); }
-.oh-place--soon .oh-status { color: var(--oh-soon); }
-.oh--grey .oh-place--closed .oh-name { color: var(--color-standard-gray, #999); }
-.oh-today { color: var(--color-dimmed-charcoal, #666); }
-.oh-week td { color: var(--color-dimmed-charcoal, #666); }
-.oh-week--today td { color: var(--color-standard-gray, #999); }
-.oh-week td:first-child { padding-right: 0.5em; text-align: left; }
-.oh-week td:last-child { text-align: right; }
+.oh-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.45em; }
+.oh-main { display: flex; align-items: baseline; gap: 0.6em; line-height: 1.3; }
+.oh-dot {
+    flex: 0 0 auto;
+    width: 0.5em;
+    height: 0.5em;
+    border-radius: 50%;
+    align-self: center;
+    box-sizing: border-box;
+    background: var(--oh-open);
+}
+.oh-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    color: var(--color-high-contrast, #fff); }
+.oh-when { flex: 0 0 auto; white-space: nowrap; font-size: 0.85em; color: var(--color-standard-gray, #999); }
+
+.oh-place--soon .oh-dot { background: var(--oh-soon); }
+.oh-place--soon .oh-when { color: var(--color-high-contrast, #fff); }
+.oh-place--closed .oh-dot { background: transparent; border: 0.09em solid var(--oh-closed); }
+.oh-place--closed .oh-name { color: var(--color-standard-gray, #999); }
+.oh-place--closed .oh-when { color: var(--color-dimmed-charcoal, #666); }
+.oh-place--unknown .oh-dot { background: transparent; }
+.oh-place--unknown .oh-name { color: var(--color-standard-gray, #999); }
+.oh-place--unknown .oh-when { color: var(--color-dimmed-charcoal, #666); }
+.oh--grey .oh-place--closed .oh-dot { border-color: var(--color-dimmed-charcoal, #666); }
+
+/* Today's hours and the week: smaller, under the name */
+.oh-sub, .oh-week { margin-left: 1.1em; font-size: 0.75em; color: var(--color-dimmed-charcoal, #666); }
+.oh-sub { margin-top: 0.1em; }
+.oh-week { margin-top: 0.25em; display: grid; gap: 0.05em; }
+.oh-day { display: flex; justify-content: space-between; gap: 1em; }
+.oh-day--today { color: var(--color-standard-gray, #999); }
 </style>

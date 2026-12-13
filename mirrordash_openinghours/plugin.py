@@ -162,8 +162,7 @@ class OpeningHoursModule:
         return self.render_template("widget.html", rows=rows, **self.looks())
 
     def looks(self) -> dict:
-        return {"grey": self.config["look"] == "grey", "align": self.config["text_align"],
-                "size": self.config["size"]}
+        return {"grey": self.config["look"] == "grey", "size": self.config["size"]}
 
     def message(self, text: str) -> str:
         return self.render_template("widget.html", rows=None, message=text, **self.looks())

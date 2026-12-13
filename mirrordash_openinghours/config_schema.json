@@ -22,8 +22,16 @@
           "source": {
             "type": "string",
             "default": "google",
-            "enum": ["google", "osm", "own"],
-            "enum_titles": ["Google", "OpenStreetMap", "Own hours"],
+            "enum": [
+              "google",
+              "osm",
+              "own"
+            ],
+            "enum_titles": [
+              "Google",
+              "OpenStreetMap",
+              "Own hours"
+            ],
             "title": "Hours From",
             "description": "Google needs the API key below; OpenStreetMap and your own hours are free."
           },
@@ -32,7 +40,11 @@
             "title": "Google Place ID",
             "description": "e.g. ChIJN1t_tDeuEmsRUsoyG83frY4. Search for the place in Google's Place ID Finder.",
             "help": "Open developers.google.com/maps/documentation/javascript/examples/places-placeid-finder and search for the place: clicking a place on the map doesn't give its ID.",
-            "show_if": {"source": ["google"]}
+            "show_if": {
+              "source": [
+                "google"
+              ]
+            }
           },
           "osm_id": {
             "type": "string",
@@ -41,14 +53,22 @@
             "help": "Search for the place on openstreetmap.org, right-click it and pick Query features, then open the place. Ways and relations work too (way/…, relation/…).",
             "pattern": "^((node|way|relation)/[0-9]+)?$",
             "pattern_message": "node/, way/ or relation/ and a number, e.g. node/123456.",
-            "show_if": {"source": ["osm"]}
+            "show_if": {
+              "source": [
+                "osm"
+              ]
+            }
           },
           "hours": {
             "type": "string",
             "title": "Hours",
             "description": "e.g. Mo-Fr 07:00-18:00; Sa 08:00-14:00, or 24/7.",
             "help": "OpenStreetMap's opening_hours syntax: days (Mo Tu We Th Fr Sa Su), ranges (Mo-Fr), times (09:00-12:00,13:00-17:00), off, 24/7, rules separated by ;. Holidays, months and sunrise are not understood: such hours show N/A.",
-            "show_if": {"source": ["own"]}
+            "show_if": {
+              "source": [
+                "own"
+              ]
+            }
           },
           "name": {
             "type": "string",
@@ -69,10 +89,16 @@
     "look": {
       "type": "string",
       "default": "grey",
-      "enum": ["grey", "colour"],
-      "enum_titles": ["Mirror grey", "Colour"],
+      "enum": [
+        "grey",
+        "colour"
+      ],
+      "enum_titles": [
+        "Mirror grey",
+        "Colour"
+      ],
       "title": "Look",
-      "description": "Open in white and closed dimmed, like the rest of the mirror, or the original's green, red and orange."
+      "description": "A white dot for open, grey for closing soon and a ring for closed, like the rest of the mirror; or the original's green, orange and red."
     },
     "show_time_until": {
       "type": "boolean",
@@ -99,7 +125,7 @@
       "default": 30,
       "unit": "min",
       "title": "Closing Soon",
-      "description": "Open is marked this long before closing (orange in Colour). 0 turns it off."
+      "description": "Open is marked as closing soon this long before closing (orange in Colour). 0 turns it off."
     },
     "hide_closed": {
       "type": "boolean",
@@ -113,18 +139,23 @@
       "title": "Open Places First",
       "description": "Open, then closed, then without hours; your order within each."
     },
-    "text_align": {
-      "type": "string",
-      "default": "left",
-      "enum": ["left", "center", "right"],
-      "enum_titles": ["Left", "Centre", "Right"],
-      "title": "Alignment"
-    },
     "size": {
       "type": "string",
       "default": "small",
-      "enum": ["xsmall", "small", "medium", "large", "xlarge"],
-      "enum_titles": ["Extra small", "Small", "Medium", "Large", "Extra large"],
+      "enum": [
+        "xsmall",
+        "small",
+        "medium",
+        "large",
+        "xlarge"
+      ],
+      "enum_titles": [
+        "Extra small",
+        "Small",
+        "Medium",
+        "Large",
+        "Extra large"
+      ],
       "title": "Text Size"
     },
     "schedule_hours": {

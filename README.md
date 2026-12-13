@@ -4,7 +4,7 @@
 places are open right now, and when they close or open. A port of
 [MMM-OpeningHours](https://github.com/Menturan/MMM-OpeningHours) by Menturan and contributors.
 
-![Five places on a Tuesday evening, in the mirror's grey](screenshot.png)
+![Five places on a Tuesday evening, in the mirror's grey: one line each](screenshot.png)
 
 The hours come from three sources, which you can mix:
 
@@ -14,14 +14,15 @@ The hours come from three sources, which you can mix:
 - **Your own hours**, typed into the settings in OpenStreetMap's syntax: `Mo-Fr 07:00-18:00; Sa 08:00-14:00`,
   `Tu,Th 16:00-19:00`, `24/7`. No network at all.
 
-Each place shows *Öppet* or *Stängt* and when that changes: *Stänger 22:00*, *Öppnar imorgon 07:00*,
-*Öppnar tors 16:00*, or with *Time Left* on, *Stänger om 3 timmar*. Places in another time zone show their own
+One line per place: a dot, the name, and when that changes on the right: *Stänger 22:00*, *Öppnar imorgon
+07:00*, *Öppnar tors 16:00*, or with *Time Left* on, *Stänger om 3 timmar*. Open places are lit and closed ones
+dimmed, so the list reads from across the room. Places in another time zone show their own
 local times (Google gives the zone). Google's hours include holidays for the coming week.
 
 ## Looks
 
-**Mirror grey** (the default) shows open places in white, closing soon in grey, and closed places dimmed.
-**Colour** is the original: green, orange and red.
+**Mirror grey** (the default): a white dot for open, a grey one for closing soon and a ring for closed.
+**Colour**: the original's green, orange and red, on the dot.
 
 ## Settings
 
@@ -36,7 +37,7 @@ local times (Google gives the zone). Google's hours include holidays for the com
 | Closing Soon | 30 min | When Open is marked as closing soon; 0 turns it off |
 | Hide Closed Places | off | Only places open right now |
 | Open Places First | off | Open, then closed, then without hours |
-| Alignment, Text Size | left, small | |
+| Text Size | small | |
 
 Under *Advanced*: how often the hours are fetched (every 24 hours) and the legacy Places API, for a Cloud
 project that already has it.
@@ -68,7 +69,7 @@ key that never works costs about 48 requests per place a day. A
 ## From MagicMirror
 
 `places: [["ChIJ…", "ICA"]]` becomes a Google place with the ID and the name; `{ osm: "node/1" }` an
-OpenStreetMap place; `{ name, hours }` your own hours. `styling` became separate settings. Own hours given as
+OpenStreetMap place; `{ name, hours }` your own hours. `styling` became separate settings; the layout is new, one line per place, and `textAlign` is gone. Own hours given as
 Google-style `periods` and `utcOffsetMinutes` on a place are not carried over.
 
 ## Licence
