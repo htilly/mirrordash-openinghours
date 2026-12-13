@@ -1,0 +1,71 @@
+<div class="oh oh--{{ size }}{% if grey %} oh--grey{% endif %}" style="text-align: {{ align }}">
+    {% if show_header %}
+    <h2 class="module-header">{{ heading or translations.get("title", "Opening hours") }}</h2>
+    {% endif %}
+
+    {% if rows is none %}
+    <div class="oh-message">{{ message }}</div>
+    {% else %}
+    <table class="oh-table">
+        {% for row in rows %}
+        <tr class="oh-place oh-place--{{ row.kind }}{% if row.soon %} oh-place--soon{% endif %}">
+            <td class="oh-name">{{ row.name }}</td>
+            <td class="oh-hours">
+                <table>
+                    <tr><td class="oh-status">{{ row.status }}</td></tr>
+                    {% for line in row.lines %}<tr><td class="oh-line">{{ line }}</td></tr>{% endfor %}
+                    {% if row.today %}<tr><td class="oh-today">{{ row.today }}</td></tr>{% endif %}
+                    {% for day in row.week or [] %}
+                    <tr class="oh-week{% if loop.first %} oh-week--today{% endif %}"><td>{{ day.day }}</td><td>{{ day.hours }}</td></tr>
+                    {% endfor %}
+                </table>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% endif %}
+</div>
+
+<!-- Ported from MMM-OpeningHours.css. Mirror grey: open is white, closed dimmed, closing soon in between;
+     Colour: the original's green, red and orange. -->
+<style>
+.oh {
+    --oh-open: green;
+    --oh-closed: red;
+    --oh-soon: orange;
+    width: fit-content;
+    max-width: 100%;
+    color: var(--color-standard-gray, #999);
+    font-variant-numeric: tabular-nums;
+}
+.oh--grey {
+    --oh-open: var(--color-high-contrast, #fff);
+    --oh-closed: var(--color-dimmed-charcoal, #666);
+    --oh-soon: var(--color-standard-gray, #999);
+}
+/* MagicMirror's sizes, as a share of "small" */
+.oh--xsmall { font-size: 0.75em; }
+.oh--small { font-size: 1em; }
+.oh--medium { font-size: 1.5em; }
+.oh--large { font-size: 2.25em; }
+.oh--xlarge { font-size: 3em; }
+
+.oh-message { color: var(--color-dimmed-charcoal, #666); }
+.oh-table { border-collapse: collapse; margin: 0 auto 0 0; }
+.oh[style*="center"] .oh-table { margin: 0 auto; }
+.oh[style*="right"] .oh-table { margin: 0 0 0 auto; }
+.oh-table > tbody > tr > td, .oh-table > tr > td { vertical-align: top; padding: 0.15em 0; }
+.oh-name { color: var(--color-high-contrast, #fff); line-height: 1.35; }
+.oh-hours { padding-left: 0.5em !important; font-size: 0.75em; line-height: 1.35; }
+.oh-hours table { width: 100%; border-collapse: collapse; }
+.oh-hours td { padding: 0; }
+.oh-place--open .oh-status, .oh-place--always .oh-status { color: var(--oh-open); }
+.oh-place--closed .oh-status { color: var(--oh-closed); }
+.oh-place--soon .oh-status { color: var(--oh-soon); }
+.oh--grey .oh-place--closed .oh-name { color: var(--color-standard-gray, #999); }
+.oh-today { color: var(--color-dimmed-charcoal, #666); }
+.oh-week td { color: var(--color-dimmed-charcoal, #666); }
+.oh-week--today td { color: var(--color-standard-gray, #999); }
+.oh-week td:first-child { padding-right: 0.5em; text-align: left; }
+.oh-week td:last-child { text-align: right; }
+</style>

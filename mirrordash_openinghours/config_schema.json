@@ -1,0 +1,148 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Opening Hours",
+  "description": "Whether shops and places are open right now, and when they close or open. Hours from Google, OpenStreetMap or typed in yourself, mixed freely.",
+  "requires_mirrordash": "0.21",
+  "type": "object",
+  "properties": {
+    "show_header": {
+      "type": "boolean",
+      "default": true,
+      "title": "Show Heading"
+    },
+    "places": {
+      "type": "array",
+      "title": "Places",
+      "description": "The places, in the order they are shown.",
+      "default": [],
+      "items": {
+        "type": "object",
+        "title": "Add place",
+        "properties": {
+          "source": {
+            "type": "string",
+            "default": "google",
+            "enum": ["google", "osm", "own"],
+            "enum_titles": ["Google", "OpenStreetMap", "Own hours"],
+            "title": "Hours From",
+            "description": "Google needs the API key below; OpenStreetMap and your own hours are free."
+          },
+          "place_id": {
+            "type": "string",
+            "title": "Google Place ID",
+            "description": "e.g. ChIJN1t_tDeuEmsRUsoyG83frY4. Search for the place in Google's Place ID Finder.",
+            "help": "Open developers.google.com/maps/documentation/javascript/examples/places-placeid-finder and search for the place: clicking a place on the map doesn't give its ID.",
+            "show_if": {"source": ["google"]}
+          },
+          "osm_id": {
+            "type": "string",
+            "title": "OpenStreetMap ID",
+            "description": "e.g. node/123456: the end of the place's address on openstreetmap.org.",
+            "help": "Search for the place on openstreetmap.org, right-click it and pick Query features, then open the place. Ways and relations work too (way/…, relation/…).",
+            "pattern": "^((node|way|relation)/[0-9]+)?$",
+            "pattern_message": "node/, way/ or relation/ and a number, e.g. node/123456.",
+            "show_if": {"source": ["osm"]}
+          },
+          "hours": {
+            "type": "string",
+            "title": "Hours",
+            "description": "e.g. Mo-Fr 07:00-18:00; Sa 08:00-14:00, or 24/7.",
+            "help": "OpenStreetMap's opening_hours syntax: days (Mo Tu We Th Fr Sa Su), ranges (Mo-Fr), times (09:00-12:00,13:00-17:00), off, 24/7, rules separated by ;. Holidays, months and sunrise are not understood: such hours show N/A.",
+            "show_if": {"source": ["own"]}
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "Shown instead of the place's own name. Needed for your own hours."
+          }
+        }
+      }
+    },
+    "google_api_key": {
+      "type": "string",
+      "format": "password",
+      "default": "",
+      "title": "Google API Key",
+      "description": "Only for Google places: a key with Places API (New) enabled. Google bills each place once a day.",
+      "help": "In the Google Cloud console: set up billing, enable Places API (New) (not the legacy Places API), create a key under Credentials and restrict it to Places API (New). The mirror calls Google itself, so leave Application restrictions at None. Opening hours are billed as Place Details Enterprise: 5 places is about 150 requests a month. A quota on the API is a cheap safety net."
+    },
+    "look": {
+      "type": "string",
+      "default": "grey",
+      "enum": ["grey", "colour"],
+      "enum_titles": ["Mirror grey", "Colour"],
+      "title": "Look",
+      "description": "Open in white and closed dimmed, like the rest of the mirror, or the original's green, red and orange."
+    },
+    "show_time_until": {
+      "type": "boolean",
+      "default": false,
+      "title": "Time Left",
+      "description": "Closes in 2 hours, instead of Closes 21:00."
+    },
+    "show_todays_hours": {
+      "type": "boolean",
+      "default": false,
+      "title": "Today's Hours",
+      "description": "A line with all of today's hours: Today: 09:00–12:00, 13:00–18:00."
+    },
+    "show_week": {
+      "type": "boolean",
+      "default": false,
+      "title": "The Week",
+      "description": "The hours of today and the next six days, a line each. Suits a few places."
+    },
+    "closing_soon_minutes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 240,
+      "default": 30,
+      "unit": "min",
+      "title": "Closing Soon",
+      "description": "Open is marked this long before closing (orange in Colour). 0 turns it off."
+    },
+    "hide_closed": {
+      "type": "boolean",
+      "default": false,
+      "title": "Hide Closed Places",
+      "description": "Only places open right now. Places always open or without hours stay."
+    },
+    "sort_open_first": {
+      "type": "boolean",
+      "default": false,
+      "title": "Open Places First",
+      "description": "Open, then closed, then without hours; your order within each."
+    },
+    "text_align": {
+      "type": "string",
+      "default": "left",
+      "enum": ["left", "center", "right"],
+      "enum_titles": ["Left", "Centre", "Right"],
+      "title": "Alignment"
+    },
+    "size": {
+      "type": "string",
+      "default": "small",
+      "enum": ["xsmall", "small", "medium", "large", "xlarge"],
+      "enum_titles": ["Extra small", "Small", "Medium", "Large", "Extra large"],
+      "title": "Text Size"
+    },
+    "schedule_hours": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 168,
+      "default": 24,
+      "unit": "h",
+      "title": "Fetch Every",
+      "description": "How often the hours are fetched. Each Google place is billed each time; please keep OpenStreetMap at a day.",
+      "group": "Advanced"
+    },
+    "use_legacy_api": {
+      "type": "boolean",
+      "default": false,
+      "title": "Legacy Places API",
+      "description": "Only for a Cloud project that already has the legacy Places API enabled; new projects can't.",
+      "group": "Advanced"
+    }
+  }
+}

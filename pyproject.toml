@@ -1,0 +1,36 @@
+[project]
+name = "mirrordash-openinghours"
+version = "0.1.0"
+description = "Opening hours of shops and places: open or closed now, and when that changes"
+requires-python = ">=3.14"
+license = "GPL-3.0-or-later"  # a port of MMM-OpeningHours, which is GPL-3.0
+license-files = ["LICENSE"]
+authors = [
+    { name = "Henrik Tilly" },
+    { name = "Menturan" }
+]
+# The mirror provides the rest (rendering, fetch_json/fetch, translations, fastapi); add only what else
+# plugin.py imports
+dependencies = []
+
+[project.entry-points."mirrordash.modules"]
+mirrordash_openinghours = "mirrordash_openinghours.plugin:OpeningHoursModule"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    # The template tests render widget.html as the mirror does
+    "jinja2==3.1.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mirrordash_openinghours"]
+
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]  # the package from this folder, also when an editable install is skipped

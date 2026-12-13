@@ -1,0 +1,7 @@
+{
+  "answers": {
+    "places.googleapis.com/v1/places/*": "google-place.json",
+    "maps.googleapis.com/maps/api/place/details/json": "google-legacy.json",
+    "api.openstreetmap.org/api/0.6/*": "osm-place.json"
+  }
+}
